@@ -1,0 +1,260 @@
+<!-- Define document type as standard HTML5 for browsers -->
+<!DOCTYPE html>
+<!-- Open HTML tag with language set to English -->
+<html lang="en" class="h-full">
+<!-- Open head section containing metadata, styles, and external scripts -->
+<head>
+  <!-- Configure character encoding to UTF-8 for universal text support -->
+  <meta charset="UTF-8">
+  <!-- Enable responsive viewport sizing for flawless layout on mobile and desktop -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Define standard meta description for search engine optimization (SEO) -->
+  <meta name="description" content="SkyFlow - A nature-inspired weather dashboard utilizing earthy tones and organic shapes.">
+  <!-- Set dynamic and descriptive title for the browser window -->
+  <title>SkyFlow // Organic Weather Dashboard</title>
+  <!-- Load stable Tailwind CSS v3 using Play CDN for premium visual styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Embedded block for custom premium fonts, scrollbars, and transition settings -->
+  <style>
+    /* Import modern typography directly from Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+    /* Override font-family to Outfit as base styling for the whole webpage */
+    body { font-family: 'Outfit', sans-serif; }
+    /* Style height of horizontal scrollbars for weather forecast display cards */
+    ::-webkit-scrollbar { height: 6px; }
+    /* Configure rounded and organic track background for horizontal scrollbars */
+    ::-webkit-scrollbar-track { background: rgba(16, 185, 129, 0.05); border-radius: 9999px; }
+    /* Customize the organic scrollbar thumb for seamless visual integration */
+    ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.2); border-radius: 9999px; }
+    /* Increase visibility of scrollbar thumb on mouse hover transition */
+    ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, 0.4); }
+  </style>
+<!-- Close head tag -->
+</head>
+<!-- Open body tag with smooth nature-inspired transition gradients and min-height setting -->
+<body class="min-h-screen bg-gradient-to-br from-stone-900 via-emerald-950 to-stone-900 text-stone-100 flex flex-col items-center justify-center p-4 transition-all duration-1000 ease-in-out md:p-8">
+  <!-- Main backdrop organic asymmetric dashboard card wrapper with river-pebble roundings -->
+  <main id="app-card" class="w-full max-w-4xl bg-stone-950/45 backdrop-blur-2xl border border-emerald-500/10 rounded-[2.5rem] shadow-2xl overflow-hidden transition-all duration-700 hover:shadow-emerald-900/10">
+    <!-- Top-level search and input action container -->
+    <header class="p-6 border-b border-emerald-500/10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Dashboard brand and dynamic title -->
+      <div>
+        <!-- Main title using bold elegant font weight with earthy color flow -->
+        <h1 class="text-2xl font-bold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-emerald-100 via-amber-200 to-emerald-100">SKYFLOW</h1>
+        <!-- Subtitle showing organic atmospheric feed status label -->
+        <p class="text-xs text-emerald-300/60 uppercase tracking-widest mt-1">Organic Atmospheric Feed</p>
+      <!-- Close brand div -->
+      </div>
+      <!-- Search input container utilizing custom pebble-like smooth rounded layout -->
+      <div class="flex items-center bg-stone-900/60 border border-emerald-500/10 rounded-full p-1.5 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/20 transition-all duration-300 w-full sm:max-w-md">
+        <!-- SVG graphic depicting search magnifying glass icon -->
+        <svg class="w-5 h-5 text-emerald-500/40 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <!-- Magnifying glass circle shape -->
+          <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+          <!-- Magnifying glass handle indicator -->
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2" stroke-linecap="round"></line>
+        <!-- Close search SVG -->
+        </svg>
+        <!-- Input field allowing typing of cities -->
+        <input type="text" id="city-input" placeholder="Search global cities..." value="Accra" class="bg-transparent border-none outline-none px-3 py-1.5 text-stone-100 placeholder-stone-400/60 w-full font-light text-sm focus:ring-0">
+        <!-- Interactive search action trigger button with smooth organic active scale -->
+        <button id="search-btn" class="bg-emerald-700/80 hover:bg-emerald-600 text-stone-100 font-medium text-xs tracking-wider uppercase px-6 py-2.5 rounded-full transition-all duration-300 hover:scale-[1.02] active:scale-95 shadow-lg shadow-emerald-950/40">
+          <!-- Button label text -->
+          Search
+        <!-- Close search button -->
+        </button>
+      <!-- Close search container div -->
+      </div>
+    <!-- Close header tag -->
+    </header>
+
+    <!-- Error container displaying status notifications and city mismatches -->
+    <section id="error-card" class="hidden p-8 text-center flex flex-col items-center justify-center animate-fade-in">
+      <!-- Error visual warning icon with cozy organic styling -->
+      <div class="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-full flex items-center justify-center mb-4">
+        <!-- SVG warning/exclamation exclamation icon -->
+        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <!-- Circular path of symbol -->
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        <!-- Close warning SVG -->
+        </svg>
+      <!-- Close error icon div -->
+      </div>
+      <!-- Primary error message header -->
+      <h2 class="text-xl font-semibold mb-2">City Not Resolved</h2>
+      <!-- Secondary error message instructions -->
+      <p id="error-message" class="text-stone-300/60 text-sm max-w-sm">Please verify the spelling and ensure your network can resolve the OpenWeatherMap API correctly.</p>
+    <!-- Close error card section -->
+    </section>
+
+    <!-- Loading feedback indicator block visible during async transactions -->
+    <section id="loading-card" class="hidden p-16 text-center flex flex-col items-center justify-center">
+      <!-- Spinning ring design representing state progression in sage green -->
+      <div class="w-12 h-12 border-4 border-emerald-400/20 border-t-emerald-400 rounded-full animate-spin mb-4"></div>
+      <!-- Loading indicator subtitle -->
+      <p class="text-emerald-300/60 text-xs uppercase tracking-widest">Accessing Satellites...</p>
+    <!-- Close loading card section -->
+    </section>
+
+    <!-- Core dashboard view showing processed meteorological data -->
+    <section id="weather-content" class="p-6 flex flex-col gap-6">
+      <!-- Upper content splitting key elements (current forecast, secondary statistics) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Current main weather panel spanning 5 columns with organic asymmetric rounded shape -->
+        <article class="lg:col-span-5 bg-emerald-950/20 border border-emerald-500/10 rounded-[2rem] p-6 flex flex-col justify-between items-center text-center relative overflow-hidden group">
+          <!-- Ambient internal spotlight glowing highlight for mossy forest aesthetic -->
+          <div class="absolute -top-24 -left-24 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl transition-all duration-700 group-hover:scale-125"></div>
+          <!-- Top flex holder separating city information and current date description -->
+          <div class="z-10 w-full">
+            <!-- Dynamic header node rendering the target city name and corresponding country code -->
+            <h2 id="city-name" class="text-3xl font-bold tracking-wide text-amber-100/90">Accra</h2>
+            <!-- Dynamic visual date readout showing localized weekday and calendar year -->
+            <p id="weather-date" class="text-xs text-emerald-300/50 font-light mt-1">Saturday, May 30</p>
+          <!-- Close top flex holder div -->
+          </div>
+          <!-- Middle visualization element carrying weather symbol and absolute temperature -->
+          <div class="z-10 my-6 flex flex-col items-center">
+            <!-- Container hosting dynamic SVG or weather network pixel graphics -->
+            <div id="weather-icon-wrapper" class="w-28 h-28 flex items-center justify-center animate-pulse">
+              <!-- Default initial placeholder visual placeholder icon -->
+              <img id="weather-icon" src="https://openweathermap.org/img/wn/10d@4x.png" alt="Weather State" class="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(16,185,129,0.15)]">
+            <!-- Close weather-icon-wrapper div -->
+            </div>
+            <!-- Large scale typography expressing local temperature in metric units -->
+            <h3 id="weather-temp" class="text-6xl font-extrabold tracking-tighter text-amber-200 mt-2">29°C</h3>
+            <!-- Capitalized summary string defining immediate atmospheric conditions in sage theme -->
+            <p id="weather-desc" class="text-sm font-medium tracking-wider text-emerald-300 mt-2 uppercase">Scattered Clouds</p>
+            <!-- Real feel ambient indicator showing accurate user comfort rating -->
+            <p id="feels-like" class="text-xs text-stone-300/40 mt-1">Feels like: 32°C</p>
+          <!-- Close temperature visualization div -->
+          </div>
+        <!-- Close main weather card article -->
+        </article>
+
+        <!-- Secondary telemetry metric cards layout spanning 7 grid tracks -->
+        <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+          <!-- Metric Grid Cell 1: Humidity tracker with organic rounded borders -->
+          <div class="bg-stone-900/60 border border-emerald-500/10 rounded-tl-[1.5rem] rounded-br-[1.5rem] rounded-tr-md rounded-bl-md p-5 flex items-center gap-4 transition-all duration-300 hover:bg-emerald-950/20 hover:border-emerald-500/20">
+            <!-- Circle wrapper holding humidity symbol in organic shape -->
+            <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400">
+              <!-- Droplet vector outline -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- Drop line visual representation path -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              <!-- Close droplet SVG -->
+              </svg>
+            <!-- Close droplet icon wrapper div -->
+            </div>
+            <!-- Data readout containing descriptor label and dynamic metrics value -->
+            <div>
+              <!-- Descriptive name label -->
+              <p class="text-xs text-emerald-300/40 uppercase tracking-wider font-light">Humidity</p>
+              <!-- Dynamic value placeholder -->
+              <p id="humidity-val" class="text-lg font-semibold mt-0.5 text-stone-100">78%</p>
+            <!-- Close cell content div -->
+            </div>
+          <!-- Close cell wrapper div -->
+          </div>
+
+          <!-- Metric Grid Cell 2: Wind velocity tracker with organic rounded borders -->
+          <div class="bg-stone-900/60 border border-emerald-500/10 rounded-tr-[1.5rem] rounded-bl-[1.5rem] rounded-tl-md rounded-br-md p-5 flex items-center gap-4 transition-all duration-300 hover:bg-emerald-950/20 hover:border-emerald-500/20">
+            <!-- Circle wrapper holding wind velocity symbol in organic shape -->
+            <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-full flex items-center justify-center text-amber-400">
+              <!-- Wind layout graphic -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- Blowing air current indicator path lines -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              <!-- Close wind SVG -->
+              </svg>
+            <!-- Close wind icon wrapper div -->
+            </div>
+            <!-- Data readout containing wind direction text and speed output -->
+            <div>
+              <!-- Wind descriptor name label -->
+              <p class="text-xs text-emerald-300/40 uppercase tracking-wider font-light">Wind Speed</p>
+              <!-- Dynamic velocity numeric readout -->
+              <p id="wind-val" class="text-lg font-semibold mt-0.5 text-stone-100">5.4 m/s</p>
+            <!-- Close wind cell content div -->
+            </div>
+          <!-- Close wind cell wrapper div -->
+          </div>
+
+          <!-- Metric Grid Cell 3: Atmospheric pressure monitor with organic rounded borders -->
+          <div class="bg-stone-900/60 border border-emerald-500/10 rounded-tr-[1.5rem] rounded-bl-[1.5rem] rounded-tl-md rounded-br-md p-5 flex items-center gap-4 transition-all duration-300 hover:bg-emerald-950/20 hover:border-emerald-500/20">
+            <!-- Circle wrapper holding pressure dial symbol in organic shape -->
+            <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-full flex items-center justify-center text-amber-400">
+              <!-- Gauge/Compass outline icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- Gauge pointer indicator path lines -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              <!-- Close pressure SVG -->
+              </svg>
+            <!-- Close pressure icon wrapper div -->
+            </div>
+            <!-- Data readout container matching target ID specs -->
+            <div>
+              <!-- Pressure descriptor name label -->
+              <p class="text-xs text-emerald-300/40 uppercase tracking-wider font-light">Pressure</p>
+              <!-- Dynamic pressure reading -->
+              <p id="pressure-val" class="text-lg font-semibold mt-0.5 text-stone-100">1012 hPa</p>
+            <!-- Close pressure cell content div -->
+            </div>
+          <!-- Close pressure cell wrapper div -->
+          </div>
+
+          <!-- Metric Grid Cell 4: Visibility gauge with organic rounded borders -->
+          <div class="bg-stone-900/60 border border-emerald-500/10 rounded-tl-[1.5rem] rounded-br-[1.5rem] rounded-tr-md rounded-bl-md p-5 flex items-center gap-4 transition-all duration-300 hover:bg-emerald-950/20 hover:border-emerald-500/20">
+            <!-- Circle wrapper holding vision eye symbol in organic shape -->
+            <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center text-emerald-400">
+              <!-- Eye graphic representation icon -->
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer eye line details path -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <!-- Inner iris visual details path -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              <!-- Close visibility SVG -->
+              </svg>
+            <!-- Close visibility icon wrapper div -->
+            </div>
+            <!-- Data container for real-time visibility range -->
+            <div>
+              <!-- Visibility metric label -->
+              <p class="text-xs text-emerald-300/40 uppercase tracking-wider font-light">Visibility</p>
+              <!-- Dynamic horizontal range rating -->
+              <p id="visibility-val" class="text-lg font-semibold mt-0.5 text-stone-100">10 km</p>
+            <!-- Close visibility content div -->
+            </div>
+          <!-- Close visibility cell wrapper div -->
+          </div>
+        <!-- Close grid column container for secondary values -->
+        </div>
+      <!-- Close split sections divider grid -->
+      </div>
+
+      <!-- Lower component division mapping 5-day forecasts -->
+      <section class="mt-4 border-t border-emerald-500/10 pt-6">
+        <!-- Component section identifier header in organic warm sand color -->
+        <h4 class="text-sm font-semibold tracking-widest text-emerald-300/80 uppercase mb-4">5-Day Temperature Outlook</h4>
+        <!-- Horizontal scrollable panel displaying individual day segments -->
+        <div id="forecast-container" class="flex gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory">
+          <!-- Javascript template insertion target for days forecast cards -->
+        <!-- Close dynamic forecast container list -->
+        </div>
+      <!-- Close forecast outer wrapper section -->
+      </section>
+    <!-- Close core dashboard view section -->
+    </section>
+  <!-- Close backdrop glassmorphism card main tag -->
+  </main>
+  <!-- Footer block citing details and developer credentials -->
+  <footer class="mt-8 text-center text-xs text-emerald-500/40 tracking-widest uppercase">
+    <!-- Footer descriptive title -->
+    <p>Powered by OpenWeatherMap Live Feed // Designed by Rodney</p>
+  <!-- Close footer tag -->
+  </footer>
+  <!-- Core script tag sourcing main JavaScript interface logic -->
+  <script src="main.js"></script>
+<!-- Close body tag -->
+</body>
+<!-- Close html tag -->
+</html>
